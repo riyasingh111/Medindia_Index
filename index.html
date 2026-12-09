@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Medindia - Health &amp; Medical Information, News, Tools &amp; Doctors</title>
+<meta name="description" content="Trusted health and medical information since 1997 — medical news, disease guides, drug information, calculators, doctor consults and directories.">
+<meta name="theme-color" content="#2c5aa0">
+<link rel="icon" href="https://images.medindia.net/logos/logo.png">
+<!-- Prototype note: images are hot-linked from medindia.net / images.medindia.net / i.ytimg.com.
+     In production serve them from Medindia's own CDN with srcset for 2x screens. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=40">
+<!-- SEO: organisation identity + sitelinks search box -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Organization","@id":"https://www.medindia.net/#org","name":"Medindia","url":"https://www.medindia.net/","logo":"https://images.medindia.net/logos/logo.png","foundingDate":"1997","slogan":"Empowering Better Health",
+  "sameAs":["https://www.facebook.com/medindiacom","https://twitter.com/medindia","https://www.linkedin.com/in/medindia","https://pinterest.com/medindia/","https://www.youtube.com/channel/UCrjzUwilbT1xuW-0FKYjT2A","https://www.instagram.com/medindia/","https://whatsapp.com/channel/0029VaksZPVGufInV7V4eq44"]},
+ {"@type":"WebSite","@id":"https://www.medindia.net/#site","url":"https://www.medindia.net/","name":"Medindia","publisher":{"@id":"https://www.medindia.net/#org"},
+  "potentialAction":{"@type":"SearchAction","target":"https://www.medindia.net/search?q={search_term_string}","query-input":"required name=search_term_string"}},
+ {"@type":"MedicalWebPage","name":"Medindia - Health & Medical Information, News, Tools & Doctors","url":"https://www.medindia.net/","isPartOf":{"@id":"https://www.medindia.net/#site"},"audience":{"@type":"PeopleAudience","audienceType":"Patients, caregivers and healthcare professionals"}}
+]}
+</script>
+<script>
+  /* apply saved display prefs before paint (no flash) */
+  (function(){var r=document.documentElement;try{var p=JSON.parse(localStorage.getItem('mi-prefs')||'{}');['theme','size','easy','motion'].forEach(function(k){if(p[k])r.dataset[k]=p[k]})}catch(e){}
+    /* 3-second intro once per visit, never for reduced-motion users */
+    try{if(!sessionStorage.getItem('mi-intro')&&r.dataset.motion!=='off'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('intro-on')}catch(e){}})();
+</script>
+</head>
+<body>
+
+<!-- ============ SVG ICON SPRITE ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.2-9.4C1.6 7.2 3.9 4 7.2 4c2 0 3.5 1.1 4.8 2.9C13.3 5.1 14.8 4 16.8 4c3.3 0 5.6 3.2 4.4 6.6C19.5 15.4 12 20 12 20Z"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-a11y" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5c2.3.7 4.6 1 7 1s4.7-.3 7-1M12 9.5V14m0 0-3 6.5M12 14l3 6.5"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4Z"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7ZM19 15c.3 1.7 1.2 2.6 3 3-1.8.4-2.7 1.3-3 3-.3-1.7-1.2-2.6-3-3 1.8-.4 2.7-1.3 3-3Z"/></symbol>
+    <symbol id="i-steth" viewBox="0 0 24 24"><path d="M5 3v6a5 5 0 0 0 10 0V3M5 3H3.5M15 3h1.5M10 14v1a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/></symbol>
+    <symbol id="i-pill" viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="m8.5 8.5 7 7"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11Z"/></symbol>
+    <symbol id="i-kidney" viewBox="0 0 24 24"><path d="M8 3C4.5 3 3 6.5 3 10s1 8 5 8c2.5 0 3-2 3-3.5S9.5 12 9.5 10.5 11 8 11 6.5 10 3 8 3ZM16 3c3.5 0 5 3.5 5 7s-1 8-5 8c-2.5 0-3-2-3-3.5s1.5-2.5 1.5-4S13 8 13 6.5 14 3 16 3Z"/></symbol>
+    <symbol id="i-elder" viewBox="0 0 24 24"><circle cx="10" cy="4.5" r="2"/><path d="M10 7.5v6l-3 7M10 13.5l3 3 1 4M10 9.5l-3 3M17 10v11M17 10c0-1.5 2-1.5 2 0"/></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></symbol>
+    <symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3Z"/></symbol>
+    <symbol id="i-bug" viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="4" ry="6"/><path d="M12 8V5M9 4l3 1 3-1M8 12H3M21 12h-5M8 16l-4 2M16 16l4 2M8.5 9 5 6M15.5 9 19 6"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-check-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.6 3.2 8 7.5 9 4.3-1 7.5-4.4 7.5-9V6Z"/><path d="m8.8 12 2.3 2.3 4.2-4.3"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5v-15ZM4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.8-4M4 4v4h4M4 13a8 8 0 0 0 14.8 4M20 20v-4h-4"/></symbol>
+    <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5Z" fill="currentColor"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 3.5 21 11M5.5 9v11.5h13V9"/><path d="M10 20.5v-6h4v6"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-5 4v-4.2A2.5 2.5 0 0 1 4 13.5Z"/><path d="M8.5 9.5h.01M12 9.5h.01M15.5 9.5h.01"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4Z"/></symbol>
+    <symbol id="i-hospital" viewBox="0 0 24 24"><path d="M4 21V6l8-3 8 3v15M2 21h20M12 8v6M9 11h6M9 21v-3h6v3"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7 15h10"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></symbol>
+    <symbol id="i-siren" viewBox="0 0 24 24"><path d="M6 18v-5a6 6 0 0 1 12 0v5M4 21h16v-3H4zM12 3v2M4.2 6.2l1.4 1.4M19.8 6.2l-1.4 1.4M12 11v4"/></symbol>
+    <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V10l5 3V10l5 3V5h4l1 4v12ZM2 21h20M7 17h1M12 17h1M17 17h1"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9.5 4.5 4h15L21 9.5M3 9.5a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 12v9h14v-9M10 21v-5h4v5"/></symbol>
+    <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9.5 3A3 3 0 0 0 6.5 6 3.2 3.2 0 0 0 4 9.2a3.4 3.4 0 0 0 .6 5.6A3.3 3.3 0 0 0 8 19.5 2.8 2.8 0 0 0 12 21V4.5A2 2 0 0 0 9.5 3ZM14.5 3A3 3 0 0 1 17.5 6 3.2 3.2 0 0 1 20 9.2a3.4 3.4 0 0 1-.6 5.6 3.3 3.3 0 0 1-3.4 4.7A2.8 2.8 0 0 1 12 21"/></symbol>
+    <symbol id="i-thermo" viewBox="0 0 24 24"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0Z"/><path d="M12 9v7"/></symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 2 3.5 2 3.5-2 3.5-2M9 9.5h.01M15 9.5h.01"/></symbol>
+    <symbol id="i-gender" viewBox="0 0 24 24"><circle cx="9" cy="10" r="5"/><path d="M9 15v6M6.5 18.5h5M13 6l7-3M20 3v4.5M20 3h-4.5"/></symbol>
+    <symbol id="i-baby" viewBox="0 0 24 24"><circle cx="12" cy="11" r="7.5"/><path d="M9.5 10h.01M14.5 10h.01M10 14s.8 1 2 1 2-1 2-1M12 3.5c-1 0-1.5.8-1.5 1.5"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 9a5.5 5.5 0 0 1 8 0l-2.5 3h-3Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19ZM12 10v4.5M12 17.5h.01"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9.5 12 5l10 4.5-10 4.5Z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5M22 9.5v5"/></symbol>
+    <symbol id="i-umbrella" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9h18a9 9 0 0 0-9-9ZM12 12v6.5a2.5 2.5 0 0 1-5 0"/></symbol>
+    <symbol id="i-smileface" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 3 4 3 4-3 4-3M9 9h.01M15 9h.01"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+    <symbol id="i-compass2" viewBox="0 0 24 24"><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="2.5"/><path d="M4 5.5v6c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-6M4 11.5v6c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-6"/></symbol>
+    <symbol id="i-bone" viewBox="0 0 24 24"><path d="M17 10c.7-.7 2.8-.3 3.3-1.8A2 2 0 0 0 17.7 5.7 2 2 0 0 0 15.8 3.3C14.3 3.8 14.7 5.9 14 6.6L6.6 14c-.7.7-2.8.3-3.3 1.8a2 2 0 0 0 2.6 2.5 2 2 0 0 0 1.9 2.4c1.5-.5 1.1-2.6 1.8-3.3Z"/></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24"><path d="M12 7c-1.5-1.5-6-2-7 2.5S6.5 21 9 21c1.2 0 1.8-.6 3-.6s1.8.6 3 .6c2.5 0 5-7 4-11.5S13.5 5.5 12 7ZM12 7c0-2 1-4 3-4.5"/></symbol>
+    <symbol id="i-run" viewBox="0 0 24 24"><circle cx="15" cy="4.5" r="2"/><path d="M5 20.5 9 15l3 2 1-5.5M7 9.5l4-2 4 1 2 3.5h3M12.5 11.5 15 14l-1 6.5"/></symbol>
+    <symbol id="i-test" viewBox="0 0 24 24"><path d="M9 3v13.5a3 3 0 0 0 6 0V3M8 3h8M9 11h6"/></symbol>
+    <symbol id="i-scalpel" viewBox="0 0 24 24"><path d="M3 21 14 10l4-4a2.8 2.8 0 0 1 0 4l-7 7M14 10l3 3"/></symbol>
+    <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v7M12 14v7M3 12h7M14 12h7M5.6 5.6l5 5M13.4 13.4l5 5M18.4 5.6l-5 5M10.6 13.4l-5 5"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8c-1-3-5-4-5-1.5S12 8 12 8Zm0 0c1-3 5-4 5-1.5S12 8 12 8Z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M16 8V5.5A2.5 2.5 0 0 0 13.5 3h-8A2.5 2.5 0 0 0 3 5.5v8A2.5 2.5 0 0 0 5.5 16H8"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2M6 14h12v7H6Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></symbol>
+    <!-- brands (filled) -->
+    <symbol id="b-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.4-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.7 2.3.7 3.1.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.3-.2-.5-.3Z"/></symbol>
+    <symbol id="b-facebook" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4a21 21 0 0 0-2.3-.1c-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21Z"/></symbol>
+    <symbol id="b-x" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8Zm-1.1 16.2h1.7L7.4 4.7H5.6Z"/></symbol>
+    <symbol id="b-linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3Zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4Z"/></symbol>
+    <symbol id="b-pinterest" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.5 1.8-2.5.9 0 1.3.6 1.3 1.4 0 .9-.5 2.2-.8 3.4-.2 1 .5 1.9 1.6 1.9 1.9 0 3.3-2 3.3-4.9 0-2.5-1.8-4.3-4.4-4.3a4.6 4.6 0 0 0-4.8 4.6c0 .9.3 1.9.8 2.4l.1.4-.3 1.1c0 .2-.2.3-.4.2-1.3-.6-2.1-2.5-2.1-4.1 0-3.3 2.4-6.4 7-6.4 3.7 0 6.5 2.6 6.5 6.1 0 3.7-2.3 6.6-5.5 6.6-1.1 0-2.1-.6-2.4-1.2l-.7 2.5c-.2.9-.9 2.1-1.3 2.8A10 10 0 1 0 12 2Z"/></symbol>
+    <symbol id="b-youtube" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15V9l5.2 3Z"/></symbol>
+    <symbol id="b-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+    <symbol id="b-rss" viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="b-flipboard" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 3h18v6h-6v6H9v6H3Z"/></symbol>
+    <symbol id="b-google" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5Z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7Z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2A11.9 11.9 0 0 1 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44Z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5Z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<!-- ============ UTILITY BAR ============ -->
+<div class="utility">
+  <div class="wrap">
+    <nav aria-label="Company">
+      <a href="#">About Us</a><a href="#">Editorial Team</a><a href="#">Exclusive Interviews</a><a href="#">In the News</a><a href="#newsletter">Newsletters</a><a href="#">Partners &amp; Affiliates</a><a href="#">Advertise With Us</a><a href="#">Contact Us</a><a href="#">Press</a><a href="#">Sitemap</a><a href="#">Feedback</a>
+    </nav>
+    <label class="lang"><svg class="ico"><use href="#i-globe"/></svg><span class="sr-only">Language</span>
+      <select aria-label="Language"><option>English</option><option>हिन्दी</option><option>Español</option><option>Français</option><option>中文</option></select>
+    </label>
+    <div class="auth"><a href="#">Login</a><a href="#" class="reg">Register</a></div>
+  </div>
+</div>
+
+<!-- ============ LIVE TICKER ============ -->
+<div class="ticker" aria-label="Breaking health news">
+  <div class="wrap">
+    <span class="live"><i></i>LIVE</span>
+    <div class="ticker-mask"><div class="ticker-track" id="ticker"></div></div>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="site-head" id="siteHead">
+  <div class="wrap">
+    <button class="icon-btn burger" id="burger" aria-label="Open menu"><svg class="ico"><use href="#i-menu"/></svg></button>
+    <a href="#" class="logo" aria-label="Medindia home">
+      <img class="logo-img" src="https://images.medindia.net/logos/logo.png" alt="" width="56" height="46">
+      <span class="logo-text"><span class="logo-word">MED<span>INDIA</span></span><small>Empowering Better Health</small></span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="mainnav" id="mainnav">
+        <li><button aria-haspopup="true">Explore <svg class="ico caret"><use href="#i-down"/></svg></button>
+          <div class="mega">
+            <a href="#explore"><span class="mi"><svg class="ico"><use href="#i-compass"/></svg></span><span><b>Health A–Z</b><span>Conditions, symptoms &amp; treatments</span></span></a>
+            <a href="#"><span class="mi"><svg class="ico"><use href="#i-pill"/></svg></span><span><b>Drugs</b><span>Prices, interactions &amp; side effects</span></span></a>
+            <a href="#tools"><span class="mi"><svg class="ico"><use href="#i-calc"/></svg></span><span><b>Calculators</b><span>BMI, due date, biological age…</span></span></a>
+            <a href="#consult"><span class="mi"><svg class="ico"><use href="#i-steth"/></svg></span><span><b>Online Consult</b><span>Talk to a doctor today</span></span></a>
+            <a href="#stories"><span class="mi"><svg class="ico"><use href="#i-book"/></svg></span><span><b>Web Stories</b><span>Health in 60 seconds</span></span></a>
+            <a href="#directories"><span class="mi"><svg class="ico"><use href="#i-hospital"/></svg></span><span><b>Directories</b><span>Doctors, hospitals, labs</span></span></a>
+          </div></li>
+        <li><button aria-haspopup="true">Healthy Living <svg class="ico caret"><use href="#i-down"/></svg></button>
+          <div class="mega">
+            <a href="#"><span class="mi"><svg class="ico"><use href="#i-apple"/></svg></span><span><b>Diet &amp; Nutrition</b><span>Eat well, every day</span></span></a>
+            <a href="#"><span class="mi"><svg class="ico"><use href="#i-run"/></svg></span><span><b>Fitness</b><span>Move more, simply</span></span></a>
+            <a href="#"><span class="mi"><svg class="ico"><use href="#i-brain"/></svg></span><span><b>Mental Health</b><span>Mood, stress &amp; sleep</span></span></a>
+            <a href="#"><span class="mi"><svg class="ico"><use href="#i-baby"/></svg></span><span><b>Pregnancy &amp; Baby</b><span>Week by week</span></span></a>
+            <a href="#"><span class="mi"><svg class="ico"><use href="#i-elder"/></svg></span><span><b>Senior Health</b><span>Ageing well</span></span></a>
+            <a href="#tips"><span class="mi"><svg class="ico"><use href="#i-bulb"/></svg></span><span><b>Health Tips</b><span>Small habits, big wins</span></span></a>
+          </div></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#explore">Health A-Z</a></li>
+        <li><a href="#tools">Calculators</a></li>
+        <li><a href="#news">Articles</a></li>
+        <li><a href="#">Drugs</a></li>
+        <li><a href="#directories">Directories</a></li>
+        <li class="opt"><a href="#more">Education</a></li>
+        <li><a href="#more">More</a></li>
+      </ul>
+    </nav>
+    <div class="head-actions">
+      <button class="icon-btn hide-m" data-open="search" aria-label="Search (press /)"><svg class="ico"><use href="#i-search"/></svg></button>
+      <button class="icon-btn" id="savedBtn" aria-label="Saved articles"><svg class="ico"><use href="#i-bookmark"/></svg><span class="badge" id="savedCount" hidden>0</span></button>
+      <button class="icon-btn" id="a11yBtn" aria-label="Display &amp; accessibility settings"><svg class="ico"><use href="#i-a11y"/></svg></button>
+      <a href="#newsletter" class="btn btn-primary btn-sm hide-m">Subscribe</a>
+    </div>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="ghost ghost-hero" data-ghost="diet" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker reveal">Health information you can trust · since 1997</span>
+      <h1 class="reveal d1">Trusted Health &amp; <em>Medical</em> <span class="scribble">Information<svg viewBox="0 0 200 20" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M3 14c40-9 90-12 194-6"/></svg></span></h1>
+      <p class="lede reveal d2">Medical news, disease guides, drug information, calculators and doctors — written by our editorial team, checked by our medical reviewers, and kept up to date.</p>
+
+      <form class="search reveal d3" id="searchForm" role="search" data-tour="search">
+        <div class="search-row">
+          <svg class="ico"><use href="#i-search"/></svg>
+          <label for="q" class="sr-only">Search Medindia</label>
+          <input id="q" type="search" autocomplete="off" placeholder="Search conditions, drugs, symptoms, doctors…" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list">
+          <span class="kbd" aria-hidden="true">/</span>
+          <button type="button" class="icon-btn" id="voiceBtn" aria-label="Search by voice"><svg class="ico"><use href="#i-mic"/></svg></button>
+          <button class="btn btn-primary" type="submit">Search</button>
+        </div>
+        <div class="search-scope" role="group" aria-label="Search in">
+          <button type="button" class="chip on" aria-pressed="true">All</button>
+          <button type="button" class="chip" aria-pressed="false">Conditions</button>
+          <button type="button" class="chip" aria-pressed="false">Drugs</button>
+          <button type="button" class="chip" aria-pressed="false">Doctors</button>
+          <button type="button" class="chip" aria-pressed="false">News</button>
+          <button type="button" class="chip" aria-pressed="false">Tools</button>
+        </div>
+        <div class="suggest" id="suggest" role="listbox" aria-label="Suggestions"></div>
+      </form>
+
+      <div class="hero-trust reveal d4">
+        <span><b>Medically reviewed</b> content</span><i class="sep"></i>
+        <span>Online since <b>1997</b></span><i class="sep"></i>
+        <span>Aligned with <b>UN SDGs</b></span>
+      </div>
+
+      <!-- Most-used tools: always visible, first thing on phones -->
+      <div class="quick reveal d4" data-tour="quick">
+        <div class="quick-head"><b>Most-used tools</b><a href="#tools" class="view-all">All tools <svg class="ico"><use href="#i-arrow"/></svg></a></div>
+        <div class="quick-grid" id="quickGrid"></div>
+      </div>
+    </div>
+
+    <div class="stories-ring m-only" id="ringsTop" aria-label="Web stories"></div>
+
+    <div>
+      <div class="feature reveal d2" id="feature" aria-roledescription="carousel" aria-label="Featured stories" data-tour="feature">
+        <div class="feature-dots" id="featureDots" role="tablist" aria-label="Choose slide"></div>
+        <div class="feature-ctrl">
+          <button id="fPrev" aria-label="Previous story"><svg class="ico"><use href="#i-left"/></svg></button>
+          <button id="fPause" aria-label="Pause slideshow"><svg class="ico" id="fPauseIco"><use href="#i-x"/></svg></button>
+          <button id="fNext" aria-label="Next story"><svg class="ico"><use href="#i-right"/></svg></button>
+        </div>
+        <div id="slides"></div>
+      </div>
+      <div class="side-stack" id="sideStack"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LATEST NEWS / REPORTS / ARTICLES / QUIZ / TIPS ============ -->
+<section class="block" id="news" style="padding-top:24px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="kicker">Updated hourly</span><h2>What's new in <em>health</em></h2></div>
+      <a href="#" class="view-all">View all <svg class="ico"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Content type" id="newsTabs" data-tour="tabs">
+      <span class="pill" aria-hidden="true"></span>
+      <button role="tab" id="t-news" aria-controls="p-news" aria-selected="true">Latest News</button>
+      <button role="tab" id="t-rep" aria-controls="p-rep" aria-selected="false" tabindex="-1">Health Reports</button>
+      <button role="tab" id="t-art" aria-controls="p-art" aria-selected="false" tabindex="-1">Articles</button>
+      <button role="tab" id="t-quiz" aria-controls="p-quiz" aria-selected="false" tabindex="-1">Health Quiz</button>
+      <button role="tab" id="t-tips" aria-controls="p-tips" aria-selected="false" tabindex="-1">Health Tips</button>
+    </div>
+    <div role="tabpanel" id="p-news" aria-labelledby="t-news"><div class="news-layout" data-feed="news"></div></div>
+    <div role="tabpanel" id="p-rep" aria-labelledby="t-rep" hidden><div class="news-layout" data-feed="reports"></div></div>
+    <div role="tabpanel" id="p-art" aria-labelledby="t-art" hidden><div class="news-layout" data-feed="articles"></div></div>
+    <div role="tabpanel" id="p-quiz" aria-labelledby="t-quiz" hidden>
+      <div class="quiz" id="quiz">
+        <div class="quiz-side">
+          <span class="tag leaf">Daily Health Quiz</span>
+          <h3 style="margin-top:.8rem">How well do you know your heart?</h3>
+          <p>Five quick questions. Every answer comes with a short explanation from our medical team.</p>
+          <div class="quiz-progress"><i id="quizBar"></i></div>
+          <small id="quizCount" style="color:var(--muted)">Question 1 of 5</small>
+        </div>
+        <div aria-live="polite" id="quizMain"></div>
+      </div>
+      <div class="sec-head" style="margin:2rem 0 0"><h3 style="font-size:1.3rem">More quizzes</h3><a href="#" class="view-all">View all <svg class="ico"><use href="#i-arrow"/></svg></a></div>
+      <div class="mini-cards" id="moreQuiz"></div>
+    </div>
+    <div role="tabpanel" id="p-tips" aria-labelledby="t-tips" hidden>
+      <div class="tips-grid" id="tips"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EMPOWERING BETTER HEALTH ============ -->
+<section class="block band" id="empower">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="kicker">Condition hubs</span><h2>Empowering <em>Better</em> Health</h2><p>Focused guides, trackers and expert answers for the conditions that touch most families.</p></div>
+    </div>
+    <div class="bento">
+      <a href="#" class="tile t-dia reveal">
+        <div><span class="tag">Condition hub</span><h3 style="margin-top:.8rem">Diabetes</h3><p>Blood sugar, diet plans, HbA1c explained, and living well with Type 1 &amp; Type 2.</p></div>
+        <svg class="spark" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 45 C30 40 40 20 70 28 S120 50 150 30 S200 8 230 22 S280 40 300 18"/></svg>
+        <span class="go"><svg class="ico"><use href="#i-arrow-up-right"/></svg></span>
+        <img class="hub-img" src="https://images.medindia.net/assets/diabetes.png" alt="" loading="lazy">
+      </a>
+      <a href="#" class="tile t-hyp reveal d1"><div><h3>Hypertension</h3><p>Know your numbers, lower them naturally.</p></div><span class="go"><svg class="ico"><use href="#i-arrow-up-right"/></svg></span><img class="hub-img" src="https://images.medindia.net/assets/hypertension.png" alt="" loading="lazy"></a>
+      <a href="#" class="tile t-kid reveal d2"><div><h3>Kidney Health</h3><p>eGFR, CKD stages, dialysis &amp; transplant.</p></div><span class="go"><svg class="ico"><use href="#i-arrow-up-right"/></svg></span><img class="hub-img" src="https://images.medindia.net/assets/kidney-health.png" alt="" loading="lazy"></a>
+      <a href="#" class="tile t-eld reveal d1"><div><h3>Elder Care</h3><p>Falls, memory, medicines &amp; caregiving.</p></div><span class="go"><svg class="ico"><use href="#i-arrow-up-right"/></svg></span><img class="hub-img" src="https://images.medindia.net/assets/eldercare.png" alt="" loading="lazy"></a>
+      <a href="#" class="tile t-corp reveal d2"><div><h3 style="font-size:1.1rem">Corporate Wellness Portal</h3></div><span class="go"><svg class="ico"><use href="#i-arrow-up-right"/></svg></span><img class="hub-img" src="https://images.medindia.net/assets/employee-wellness-portal.png" alt="" loading="lazy"></a>
+      <a href="#tips" class="tile t-tip reveal d3"><div><h3 style="font-size:1.1rem">Health Tips</h3><p>One a day.</p></div><img class="hub-img" src="https://images.medindia.net/assets/health-tips.png" alt="" loading="lazy"><span class="go"><svg class="ico"><use href="#i-arrow-up-right"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ eBOOK BANNER ============ -->
+<section class="block" style="padding-block:clamp(28px,4vw,48px)" aria-label="Free eBook">
+  <div class="wrap">
+    <a href="#" class="ebook reveal">
+      <img src="https://www.medindia.net/images/common/ebook/1920_500/mastering-diabetes.png" alt="Mastering Diabetes — free eBook from Medindia" loading="lazy" width="1920" height="500">
+    </a>
+  </div>
+</section>
+
+<!-- ============ HEALTH CALCULATORS & TOOLS ============ -->
+<section class="block band-ink" id="tools" data-tour="tools">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="kicker">Interactive</span><h2>Health Calculators &amp; Tools</h2><p>Understand your own numbers in under a minute. No sign-up needed.</p></div>
+      <a href="#" class="view-all" style="color:var(--sun)">All tools <svg class="ico"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="tools-wrap">
+      <div class="tool-list">
+        <!-- moving rails of tools & calculators (rendered by app-extra.js); the live counter below stays put -->
+        <div class="tool-rails" id="toolRails" aria-label="Health tools and calculators"></div>
+        <div class="tool wide reveal">
+          <div class="timg"><img src="https://www.medindia.net/patients/calculators/images/300_250/live-births-and-deaths-counter.jpg" alt="" loading="lazy"></div>
+          <div style="flex:1"><h3><a href="#">Live World Births &amp; Deaths Counter</a></h3><span style="display:block;margin:.2rem 0 .7rem">Estimated since midnight today (your local time)</span>
+            <div class="counter" aria-live="off"><div class="births"><b id="births">0</b><small>Births</small></div><div class="deaths"><b id="deaths">0</b><small>Deaths</small></div><div><b id="growth">0</b><small>Net growth</small></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-panel reveal d2" id="calc">
+        <span class="tag">Try it now</span>
+        <h3 style="margin-top:.6rem">Quick check</h3>
+        <div class="calc-tabs" role="group" aria-label="Calculator">
+          <button class="chip on" aria-pressed="true" data-calc="bmi">BMI</button>
+          <button class="chip" aria-pressed="false" data-calc="water">Water intake</button>
+          <button class="chip" aria-pressed="false" data-calc="heart">Target heart rate</button>
+        </div>
+        <div id="calcBody"></div>
+        <p class="calc-note" id="calcNote"></p>
+        <div class="calc-actions">
+          <button class="btn btn-ghost btn-sm" id="calcShare"><svg class="ico"><use href="#i-share"/></svg> Share result</button>
+          <button class="btn btn-ghost btn-sm" id="calcAsk"><svg class="ico"><use href="#i-sparkle"/></svg> Ask Medi about this</button>
+        </div>
+        <div class="calc-related"><b>People also use</b>
+          <div><a href="#" class="chip">Calorie Calculator</a><a href="#" class="chip">Ideal Weight</a><a href="#" class="chip">Waist-Hip Ratio</a><a href="#" class="chip">Diabetes Risk</a><a href="#" class="chip">Due Date</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ONLINE CONSULT ============ -->
+<section class="block" id="consult">
+  <div class="wrap consult">
+    <div class="consult-copy reveal">
+      <span class="kicker">Talk to a doctor</span>
+      <h2>Online Consult with our Doctor — For Any Health Issues</h2>
+      <p style="color:var(--muted)">Private, qualified doctors on chat, phone or video. Prescriptions where appropriate.</p>
+      <ul>
+        <li><svg class="ico"><use href="#i-check-c"/></svg> Registered, verified physicians</li>
+        <li><svg class="ico"><use href="#i-check-c"/></svg> Confidential — your records stay yours</li>
+        <li><svg class="ico"><use href="#i-check-c"/></svg> Follow-up questions included</li>
+      </ul>
+      <a href="#" class="btn btn-primary">Consult now <svg class="ico"><use href="#i-video"/></svg></a>
+    </div>
+    <div class="rails reveal d1" id="rails" aria-label="Consult specialties"></div>
+  </div>
+</section>
+
+<!-- ============ HEALTH SHORTS & REELS ============ -->
+<section class="block band reels" id="reels">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="kicker">Watch</span><h2>Health Shorts &amp; Reels</h2></div>
+      <div style="display:flex;gap:1rem;align-items:center">
+        <button class="btn btn-ghost btn-sm" id="reelPause" aria-pressed="false"><svg class="ico" id="reelPauseIco"><path d="M9 6v12M15 6v12"/></svg><span>Pause</span></button>
+        <a href="#" class="view-all">View All <svg class="ico"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="reel-mask" id="reelMask"><div class="reel-track" id="reelScroller"></div></div>
+  <div class="wrap">
+  </div>
+</section>
+
+<!-- ============ EXPLORE BY ============ -->
+<section class="block" id="explore">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="kicker">Find anything</span><h2>Explore <em>By</em></h2><p>Browse by letter, or jump into a category.</p></div>
+      <a href="#" class="view-all">View all <svg class="ico"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="az reveal" id="az" role="group" aria-label="Health topics A to Z"></div>
+    <div class="az-results" id="azResults" aria-live="polite"></div>
+    <div class="explore-grid" id="exploreGrid"></div>
+  </div>
+</section>
+
+<!-- ============ WEB STORIES ============ -->
+<section class="block" id="stories">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="kicker">Tap through</span><h2>Web Stories</h2></div>
+      <a href="#" class="view-all">View All <svg class="ico"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="stories-ring" id="rings"></div>
+    <div class="stories-stage">
+      <figure class="organ-stage reveal" id="organStage" aria-live="polite">
+        <svg viewBox="0 0 200 200" class="organ-svg" aria-hidden="true">
+          <defs>
+            <clipPath id="cp-body"><path d="M100 12a18 18 0 1 1-.1 0Z"/><path d="M78 54Q100 48 122 54L150 66Q160 70 158 82L148 120Q146 126 140 124L134 92 132 120 136 186Q136 194 128 194H112Q106 194 106 186L102 130H98L94 186Q94 194 88 194H72Q64 194 64 186L68 120 66 92 60 124Q54 126 52 120L42 82Q40 70 50 66Z"/></clipPath>
+            <radialGradient id="organShine" cx="35%" cy="28%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#031c40" stop-opacity=".35"/></radialGradient>
+            <!-- anatomical silhouettes (side/front views) -->
+            <clipPath id="cp-brain"><path d="M40 112C30 80 52 44 92 38 126 32 162 46 172 78 180 102 168 124 148 128 140 140 120 142 108 134 96 142 70 142 60 132 48 132 42 124 40 112Z"/><path d="M124 132C140 126 162 132 164 147 166 162 146 170 130 163 119 158 117 140 124 132Z"/><path d="M106 134L120 137 118 178Q114 186 107 178Z"/></clipPath>
+            <clipPath id="cp-heart"><path d="M70 70C52 78 40 100 44 126 48 156 76 182 104 186 132 190 160 168 164 136 168 108 152 82 128 74 116 70 104 72 96 78 88 70 80 66 70 70Z"/><path d="M95 80C93 56 100 36 118 30 136 24 156 34 158 52L144 56C142 44 132 40 124 44 114 48 112 62 114 77Z"/><path d="M80 73C75 57 73 46 80 35L92 39C88 50 90 60 94 75Z"/><path d="M147 82V44H160V94Z"/></clipPath>
+            <clipPath id="cp-lungs"><path d="M93 64V150Q93 174 70 174 34 174 30 142 26 98 50 68 64 50 82 50 93 50 93 64Z"/><path d="M107 64V122Q118 116 124 128 128 140 120 150 122 174 136 174 168 174 172 142 176 98 150 68 136 50 118 50 107 50 107 64Z"/><path d="M95 10H105V72H95Z"/></clipPath>
+            <clipPath id="cp-stomach"><path d="M86 12H100V46C108 38 124 34 140 38 166 44 180 70 178 102 176 140 150 170 112 174 92 176 76 170 64 160L46 166 40 152 58 144C66 136 78 140 88 144 108 152 128 140 132 118 136 96 122 80 108 76 96 72 88 64 86 52Z"/></clipPath>
+            <!-- inner anatomy lines, drawn over the photo -->
+            <g id="dt-brain"><path d="M58 92C68 78 84 82 90 68"/><path d="M96 58C108 70 120 56 134 66"/><path d="M140 60C152 70 160 82 160 96"/><path d="M66 122C90 108 116 112 142 116"/><path d="M72 104C84 96 98 106 110 96"/><path d="M118 98C132 90 146 104 158 94"/><path d="M134 140C142 146 152 146 158 142"/></g>
+            <g id="dt-heart"><path d="M104 92C98 122 102 152 112 182"/><path d="M60 110C84 122 120 118 156 100"/><path d="M128 120C134 138 132 156 124 170"/><path d="M118 44C124 40 132 42 136 48"/></g>
+            <g id="dt-lungs"><path d="M100 70V88"/><path d="M100 88C92 96 84 104 76 120"/><path d="M100 88C108 96 116 104 124 120"/><path d="M80 112L64 126M76 120L72 142M120 112L136 126M124 120L130 142"/><path d="M44 112C58 116 74 112 90 104"/><path d="M156 104C146 110 136 112 126 110"/></g>
+            <g id="dt-stomach"><path d="M112 88C126 100 128 120 120 138"/><path d="M144 66C158 88 160 116 148 142"/><path d="M128 52C150 60 164 80 166 104"/><path d="M96 154C110 160 128 156 140 146"/></g>
+            <g id="dt-body"><path d="M100 54V128"/><path d="M84 70C92 76 108 76 116 70"/><path d="M86 100H114"/></g>
+          </defs>
+          <g class="organ-imgs" id="organImgs"></g>
+          <g class="organ-lines" id="organLines" fill="none"></g>
+        </svg>
+        <figcaption class="organ-cap">
+          <span class="tag" id="organName">Body</span>
+          <b id="organTitle"></b>
+          <button class="btn btn-primary btn-sm" id="organOpen">View story <svg class="ico"><use href="#i-arrow"/></svg></button>
+        </figcaption>
+        <div class="organ-dots" id="organDots"></div>
+      </figure>
+      <div class="story-bento" id="storyBento"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIRECTORIES ============ -->
+<section class="block" id="directories">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="kicker">Find &amp; look it up</span><h2>Directories &amp; <em>Databases</em></h2><p>Doctors and hospitals near you, plus Medindia's nutrition, drug, symptom and insurance databases.</p></div>
+    </div>
+    <form class="dir-search reveal" onsubmit="event.preventDefault();toast('Searching the directory…')">
+      <label class="sr-only" for="dirWhat">What</label>
+      <input id="dirWhat" placeholder="Doctor, hospital, lab, speciality…">
+      <label class="sr-only" for="dirCity">City</label>
+      <select id="dirCity"><option>Chennai</option><option>Mumbai</option><option>Delhi</option><option>Bengaluru</option><option>Hyderabad</option><option>Kolkata</option><option>Pune</option></select>
+      <button class="btn btn-primary" type="submit"><svg class="ico"><use href="#i-search"/></svg> Find</button>
+    </form>
+    <div class="dir-grid" id="dirGrid"></div>
+    <div class="sub-head" id="databases"><h3>Search our databases</h3><span>Nutrition · Drugs · Symptoms · Insurance</span></div>
+    <div class="db-grid" id="dbGrid"></div>
+  </div>
+</section>
+
+<!-- ============ JUST LAUNCHED + GAMES ============ -->
+<section class="block" id="whatsnew">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="kicker">Fresh on Medindia</span><h2>Just Launched &amp; <em>Games</em></h2><p>New tools, new reads and a few games that make healthy habits fun.</p></div>
+    </div>
+  </div>
+  <div class="launch-mask"><div class="launch-track" id="launchTrack"></div></div>
+  <div class="wrap">
+    <div class="games-grid" id="gamesGrid"></div>
+  </div>
+</section>
+
+<!-- ============ PLAY: WELLNESS WHEEL ============ -->
+<section class="block band" id="play">
+  <div class="wrap play-grid">
+    <div class="reveal">
+      <span class="kicker">Spin &amp; win a healthy habit</span>
+      <h2 style="font-size:clamp(1.8rem,3.4vw,2.75rem);font-weight:500;margin:.5rem 0 1rem">The Wellness <em style="color:var(--brand)">Wheel</em></h2>
+      <p style="color:var(--muted);max-width:32em">Spin once a day for a small, doable challenge. Keep a 7-day streak and we'll send you a printable habit card.</p>
+      <div class="wheel-result" id="wheelResult" aria-live="polite">
+        <h3>Ready when you are</h3>
+        <p style="color:var(--muted);margin-top:.3rem">Tap <b>SPIN</b> in the centre of the wheel.</p>
+      </div>
+      <div class="streak" id="streak" aria-label="Streak"></div>
+    </div>
+    <div class="reveal d1" data-tour="wheel">
+      <div class="wheel-box">
+        <svg class="wheel-pin" viewBox="0 0 34 44"><path d="M17 44 3 18A15 15 0 1 1 31 18Z" fill="currentColor"/><circle cx="17" cy="15" r="6" fill="var(--surface)"/></svg>
+        <svg class="wheel" id="wheel" viewBox="0 0 200 200" aria-hidden="true"></svg>
+        <button class="wheel-hub" id="spinBtn">SPIN</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY TRUST ============ -->
+<section class="block" id="trust">
+  <div class="ghost" data-ghost="care" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="kicker">Our promise</span><h2>Why Trust <em>Medindia?</em></h2></div>
+    </div>
+    <div class="trust-grid">
+      <div class="trust-left">
+        <div class="pillars">
+          <div class="pillar reveal"><span class="pi"><svg class="ico"><use href="#i-steth"/></svg></span><h3>Medically Reviewed</h3><p>Every health article is checked by a qualified medical professional before it goes live.</p></div>
+          <div class="pillar reveal d1"><span class="pi"><svg class="ico"><use href="#i-book"/></svg></span><h3>Evidence-Based</h3><p>We cite peer-reviewed research and leading health authorities — never hearsay.</p></div>
+          <div class="pillar reveal d2"><span class="pi"><svg class="ico"><use href="#i-refresh"/></svg></span><h3>Regularly Updated</h3><p>Content is reviewed on a schedule and whenever medical guidance changes.</p></div>
+          <div class="pillar reveal d3"><span class="pi"><svg class="ico"><use href="#i-team"/></svg></span><h3>Experienced Editorial &amp; Medical Team</h3><p>Doctors, pharmacists and health writers with decades of combined experience.</p></div>
+        </div>
+        <figure class="trust-fig reveal">
+          <img class="trust-photo" src="https://www.medindia.net/images/common/aboutus/450_237/doctors-hompage.jpg" alt="Medindia's doctors and medical reviewers" loading="lazy">
+          <figcaption><b>Reviewed by doctors.</b> Every condition guide carries the name of the medical reviewer and the date it was last checked.</figcaption>
+        </figure>
+      </div>
+      <div class="reveal d2" data-tour="trust">
+        <div class="google-card">
+          <div class="g"><svg><use href="#b-google"/></svg><div><b style="font-size:1.15rem">Trust us on Google</b><div style="color:var(--muted);font-size:.88rem">Did Medindia help you? Tell others.</div></div></div>
+          <div class="stars" id="stars" role="radiogroup" aria-label="Rate Medindia"></div>
+          <small id="starMsg" style="color:var(--muted)">Tap a star to rate us</small>
+          <div style="display:flex;gap:.5rem;margin-top:1rem;flex-wrap:wrap">
+            <a href="#" class="btn btn-primary btn-sm" id="gReview">Write a Google review</a>
+            <button class="btn btn-ghost btn-sm" id="gPrefer">Add as preferred source</button>
+          </div>
+          <div class="badges">
+            <span class="badge-pill"><svg class="ico"><use href="#i-shield"/></svg> Medically reviewed</span>
+            <span class="badge-pill"><svg class="ico"><use href="#i-check-c"/></svg> Editorial policy</span>
+            <span class="badge-pill"><svg class="ico"><use href="#i-eye"/></svg> Ad &amp; privacy policy</span>
+          </div>
+        </div>
+        <div class="trust-stats reveal">
+          <div><b>1997</b><span>Online since</span></div>
+          <div><b>A–Z</b><span>Conditions, drugs &amp; tests</span></div>
+          <div><b>Free</b><span>Health tools &amp; calculators</span></div>
+        </div>
+        <div class="sdg" id="trusted-content">
+          <div class="sdg-wheel" aria-hidden="true"></div>
+          <div><h3 style="font-size:1.2rem">Medindia's Trusted Health Content</h3><p style="font-size:.92rem;margin-top:.3rem;color:var(--ink-2)">Our editorial, content and workplace policies are aligned with the United Nations Sustainable Development Goals (SDGs) — accurate, ethical, evidence-based health information for everyone.</p><a href="#" class="view-all" style="margin-top:.5rem">About Medindia <svg class="ico"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEWSLETTER + POLL ============ -->
+<section class="block band" id="newsletter">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="kicker">In your inbox</span><h2>Newsletter</h2></div>
+      <a href="#" class="view-all">View All <svg class="ico"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="nl-grid">
+      <article class="card reveal" data-id="nl1">
+        <div class="actions"><button class="fav" aria-pressed="false" aria-label="Save"><svg class="ico"><use href="#i-heart"/></svg></button></div>
+        <div class="media"><div class="art art-5"></div></div>
+        <div class="body"><span class="tag plum">Brain teaser</span><h3><a href="#">Can You Decode the Hidden Word Behind These Emojis?</a></h3><p>A five-minute puzzle that works your memory and your smile muscles.</p></div>
+      </article>
+      <article class="card reveal d1" data-id="nl2">
+        <div class="actions"><button class="fav" aria-pressed="false" aria-label="Save"><svg class="ico"><use href="#i-heart"/></svg></button></div>
+        <div class="media"><div class="art art-3"></div></div>
+        <div class="body"><span class="tag coral">Women's health</span><h3><a href="#">Breast Pain Before Periods: Is It Normal? 7 Warning Signs</a></h3><p>What's usual, what isn't, and when to see a doctor.</p></div>
+      </article>
+      <div class="poll reveal d2" id="poll">
+        <span class="tag sun">Poll</span>
+        <h3 id="pollQ">Which Breast Pump Would You Choose?</h3>
+        <div id="pollOpts"></div>
+        <small id="pollNote" style="color:var(--muted)">Your vote is anonymous.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MORE FROM MEDINDIA ============ -->
+<section class="block" id="more">
+  <div class="ghost" data-ghost="diet" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="kicker">Keep exploring</span><h2>More From <em>Medindia</em></h2></div>
+    </div>
+    <div class="more-grid">
+      <a href="#" class="more-col ins reveal"><span class="tag" style="background:rgba(255,255,255,.18);color:inherit;align-self:flex-start">Compare plans</span><div><h3><svg class="ico"><use href="#i-umbrella"/></svg> Health Insurance</h3><p>Understand cover, waiting periods and claims before you buy.</p></div><span class="btn btn-sm" style="background:var(--surface);color:var(--ink);align-self:flex-start">Explore <svg class="ico"><use href="#i-arrow"/></svg></span></a>
+      <div class="more-stack">
+        <div class="more-col reveal d1"><h3><svg class="ico"><use href="#i-cap"/></svg> Education</h3><ul><li><a href="#">Medical Colleges</a></li><li><a href="#">PG Medical Education</a></li><li><a href="#">Universities in India</a></li><li><a href="#">Mnemonics</a></li></ul></div>
+        <div class="more-col reveal d2"><h3><svg class="ico"><use href="#i-shield"/></svg> Safe Health</h3><ul><li><a href="#">Travel and Health</a></li><li><a href="#">First Aid</a></li><li><a href="#">Know Your Body</a></li><li><a href="#">Health Facts</a></li><li><a href="#">Phobias</a></li><li><a href="#">Syndromes</a></li><li><a href="#">Nutrition Facts</a></li><li><a href="#">Health Law</a></li></ul></div>
+      </div>
+      <div class="more-col reveal d3"><h3><svg class="ico"><use href="#i-smileface"/></svg> Lighter Reading</h3><ul><li><a href="#">Medical Humor</a></li><li><a href="#">Medicine and Movies</a></li><li><a href="#">Medicine &amp; Art</a></li><li><a href="#">Medical Stamps</a></li><li><a href="#">History of Medicine</a></li><li><a href="#">Nobel Prize in Medicine</a></li><li><a href="#">Get Well Cards</a></li><li><a href="#">World Health Days</a></li><li><a href="#">Health Survey</a></li><li><a href="#">Health Tips</a></li><li><a href="#">Health Quiz</a></li><li><a href="#">Health Quotations</a></li><li><a href="#">Medical Aphorism</a></li><li><a href="#">Medical Cartoons</a></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS (doctors · patients · readers) ============
+     DESIGN PLACEHOLDERS: replace every quote below with real, verified feedback
+     (with consent) before launch.
+     SEO note: Google does not show star rich results for reviews a site publishes
+     about itself (self-serving reviews on Organization/LocalBusiness), so there is
+     deliberately NO Review/AggregateRating schema here. The SEO value comes from
+     visible E-E-A-T signals: named medical reviewers (Person schema on article
+     pages), Organization schema with sameAs links (in <head>) and Google reviews. -->
+<section class="block band reviews" id="reviews">
+  <div class="ghost" data-ghost="people" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="kicker">Voices</span><h2>What doctors, patients &amp; <em>readers</em> say</h2>
+        <p>Real people, real health questions. <small style="opacity:.8">(Placeholder quotes for design review — to be replaced with verified feedback.)</small></p></div>
+      <div class="rev-filter" role="group" aria-label="Show reviews from">
+        <button class="chip on" aria-pressed="true" data-rf="all">All</button>
+        <button class="chip" aria-pressed="false" data-rf="doctor">Doctors</button>
+        <button class="chip" aria-pressed="false" data-rf="patient">Patients</button>
+        <button class="chip" aria-pressed="false" data-rf="reader">Readers</button>
+      </div>
+    </div>
+    <div class="rev-layout">
+      <div class="rev-summary reveal">
+        <svg class="g-logo"><use href="#b-google"/></svg>
+        <h3>Found Medindia useful?</h3>
+        <p>Your review helps other families find health information they can trust.</p>
+        <a href="#" class="btn btn-primary">Review us on Google</a>
+        <a href="#" class="btn btn-ghost">Share your story</a>
+      </div>
+      <div class="rev-rails" id="revRails"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ DISCLAIMER + FOOTER ============ -->
+<div class="disclaimer" role="note">
+  <div class="wrap"><svg class="ico"><use href="#i-info"/></svg><p><b>Disclaimer —</b> All information and content on this site are provided for informational and educational purposes only. They should NOT be used for the diagnosis or treatment of any health-related condition or disease. Always consult a qualified healthcare professional for medical advice, diagnosis, or treatment. <a href="#" style="text-decoration:underline;font-weight:700">Full Disclaimer</a></p></div>
+</div>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-sub">
+        <a href="#" class="logo" aria-label="Medindia home"><img class="logo-img" src="https://images.medindia.net/logos/logo.png" alt="" width="56" height="46"><span class="logo-text"><span class="logo-word">MED<span>INDIA</span></span></span></a>
+        <h4 style="margin-top:1.4rem;opacity:1;font-size:1rem;letter-spacing:0;text-transform:none;font-family:var(--font-display)">Subscribe to MedIndia Newsletter</h4>
+        <p>Weekly health news, tips and tools. One email. No spam.</p>
+        <form class="foot-form" onsubmit="event.preventDefault();toast('Thanks! Check your inbox to confirm.')">
+          <label for="fEmail" class="sr-only">Email</label>
+          <input id="fEmail" type="email" placeholder="Enter your email" required>
+          <button class="btn btn-sm" style="background:var(--sun);color:#111">Subscribe</button>
+        </form>
+        <a href="#" style="display:inline-block;margin-top:.7rem;font-size:.85rem;opacity:.8;text-decoration:underline">See All MedIndia Newsletters</a>
+        <div class="socials" aria-label="Follow us on">
+          <a href="https://whatsapp.com/channel/0029VaksZPVGufInV7V4eq44" aria-label="WhatsApp"><svg><use href="#b-whatsapp"/></svg></a>
+          <a href="https://www.facebook.com/medindiacom" aria-label="Facebook"><svg><use href="#b-facebook"/></svg></a>
+          <a href="https://twitter.com/medindia" aria-label="X (Twitter)"><svg><use href="#b-x"/></svg></a>
+          <a href="https://www.linkedin.com/in/medindia" aria-label="LinkedIn"><svg><use href="#b-linkedin"/></svg></a>
+          <a href="https://pinterest.com/medindia/" aria-label="Pinterest"><svg><use href="#b-pinterest"/></svg></a>
+          <a href="#" aria-label="RSS"><svg class="ico"><use href="#b-rss"/></svg></a>
+          <a href="https://www.youtube.com/channel/UCrjzUwilbT1xuW-0FKYjT2A?sub_confirmation=1" aria-label="YouTube"><svg><use href="#b-youtube"/></svg></a>
+          <a href="https://www.instagram.com/medindia/" aria-label="Instagram"><svg class="ico"><use href="#b-instagram"/></svg></a>
+          <a href="#" aria-label="Flipboard"><svg><use href="#b-flipboard"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Company</h4><ul><li><a href="#">About Us</a></li><li><a href="#">Careers</a></li><li><a href="#">Courses</a></li><li><a href="#">Internship</a></li><li><a href="#">Editorial Team</a></li><li><a href="#">Benefits of Registration</a></li><li><a href="#">Sitemap</a></li><li><a href="#">MedBlog</a></li><li><a href="#">Press</a></li></ul></div>
+      <div><h4>Work with us</h4><ul><li><a href="#">Contact Us</a></li><li><a href="#">Advertise With Us</a></li><li><a href="#">Advertising Policy</a></li><li><a href="#">Partners and Affiliates</a></li><li><a href="#">Feedback</a></li><li><a href="#">Partnership Inquiries</a></li><li><a href="#">Request to Use Medindia Content</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#">Refund &amp; Cancellation Policy</a></li><li><a href="#">Unsubscribe</a></li><li><button class="link-like" id="footTour" style="opacity:.85;text-decoration:underline">Take the site tour</button></li><li><button id="footA11y" style="opacity:.85;text-decoration:underline">Accessibility options</button></li><li><button id="footHeart" style="opacity:.85;text-decoration:underline">Get today's health tip</button></li></ul>
+        <div class="app-badges"><a href="#" class="app-badge"><svg class="ico"><use href="#i-phone"/></svg><span>Get it on<b>Google Play</b></span></a><a href="#" class="app-badge"><svg class="ico"><use href="#i-phone"/></svg><span>Download on the<b>App Store</b></span></a></div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© All Rights Reserved 1997 – 2026. Medindia.</span>
+      <nav aria-label="Legal"><a href="#">Medindia Copyright</a><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></nav>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ FLOATING: SHARE RAIL ============ -->
+<aside class="share-rail" id="shareRail" aria-label="Share this page" data-tour="share">
+  <span class="lbl">Share</span>
+  <a data-share="whatsapp" data-tip="WhatsApp" href="#" aria-label="Share on WhatsApp"><svg><use href="#b-whatsapp"/></svg></a>
+  <a data-share="facebook" data-tip="Facebook" href="#" aria-label="Share on Facebook"><svg><use href="#b-facebook"/></svg></a>
+  <a data-share="x" data-tip="X" href="#" aria-label="Share on X"><svg><use href="#b-x"/></svg></a>
+  <a data-share="linkedin" data-tip="LinkedIn" href="#" aria-label="Share on LinkedIn"><svg><use href="#b-linkedin"/></svg></a>
+  <a data-share="pinterest" data-tip="Pinterest" href="#" aria-label="Share on Pinterest"><svg><use href="#b-pinterest"/></svg></a>
+  <button data-share="copy" data-tip="Copy link" aria-label="Copy link"><svg class="ico"><use href="#i-link"/></svg></button>
+  <button data-share="print" data-tip="Print" aria-label="Print"><svg class="ico"><use href="#i-printer"/></svg></button>
+  <span class="rail-sep" aria-hidden="true"></span>
+  <button id="railFav" data-tip="Add page to favourites" aria-label="Add this page to favourites" aria-pressed="false"><svg class="ico"><use href="#i-heart"/></svg></button>
+  <button id="railSaved" data-tip="My favourites" aria-label="Open my favourites"><svg class="ico"><use href="#i-bookmark"/></svg><span class="rail-count" id="railCount" hidden>0</span></button>
+</aside>
+
+<!-- ============ FLOATING: FAB + CHAT ============ -->
+<div class="fab-stack">
+  <button class="to-top" id="toTop" aria-label="Back to top"><svg class="ico"><use href="#i-up"/></svg></button>
+  <button class="fab" id="chatFab" aria-controls="chat" aria-expanded="false" data-tour="chat">
+    <span class="av"><svg class="ico"><use href="#i-sparkle"/></svg></span><span class="t">Ask Medi</span>
+  </button>
+</div>
+
+<section class="chat" id="chat" role="dialog" aria-label="Ask Medi — health assistant" aria-modal="false">
+  <div class="chat-head">
+    <span class="av"><svg class="ico"><use href="#i-sparkle"/></svg></span>
+    <div style="flex:1"><b>Ask Medi</b><small>Answers from Medindia's reviewed library</small></div>
+    <button class="icon-btn" id="chatReset" aria-label="New conversation" style="color:inherit"><svg class="ico"><use href="#i-refresh"/></svg></button>
+    <button class="icon-btn" id="chatClose" aria-label="Close chat" style="color:inherit"><svg class="ico"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="chat-log" id="chatLog" aria-live="polite"></div>
+  <div class="chat-sugg" id="chatSugg"></div>
+  <form class="chat-form" id="chatForm">
+    <label for="chatIn" class="sr-only">Your question</label>
+    <input id="chatIn" placeholder="Ask about a symptom, drug or condition…" autocomplete="off">
+    <button aria-label="Send"><svg class="ico"><use href="#i-send"/></svg></button>
+  </form>
+  <p class="chat-note">Medi gives general information, not a diagnosis. In an emergency call 112.</p>
+</section>
+
+<!-- ============ DRAWERS ============ -->
+<div class="drawer-backdrop" id="backdrop"></div>
+
+<aside class="drawer" id="a11yDrawer" aria-label="Display and accessibility" aria-hidden="true">
+  <div class="drawer-head"><h2>Display &amp; Reading</h2><button class="icon-btn" data-close aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button></div>
+  <div class="drawer-body">
+    <div class="opt-group"><b>Colour theme</b>
+      <div class="theme-grid" id="themeGrid">
+        <button class="theme-opt" data-theme-set="auto"><span class="sw"><i style="background:#f4f6fa"></i><i style="background:#08111f"></i></span>Auto</button>
+        <button class="theme-opt" data-theme-set="light"><span class="sw"><i style="background:#f4f6fa"></i><i style="background:#2c5aa0"></i><i style="background:#c8102e"></i></span>Light</button>
+        <button class="theme-opt" data-theme-set="dark"><span class="sw"><i style="background:#08111f"></i><i style="background:#7fa7ec"></i><i style="background:#ff6b7d"></i></span>Dark</button>
+        <button class="theme-opt" data-theme-set="cvd"><span class="sw"><i style="background:#0072b2"></i><i style="background:#e69f00"></i><i style="background:#009e73"></i><i style="background:#cc79a7"></i></span>Colour-blind safe</button>
+        <button class="theme-opt" data-theme-set="contrast"><span class="sw"><i style="background:#000"></i><i style="background:#ffe600"></i><i style="background:#00e5ff"></i></span>High contrast</button>
+      </div>
+    </div>
+    <div class="opt-group"><b>Text size</b>
+      <div class="seg" id="sizeSeg"><button data-size-set="" style="font-size:.9rem">A</button><button data-size-set="lg" style="font-size:1.1rem">A</button><button data-size-set="xl" style="font-size:1.3rem">A</button></div>
+    </div>
+    <div class="opt-group"><b>Comfort</b>
+      <div class="toggle-row"><span><b>Easy reading</b><small>Larger text, more spacing, underlined links, no moving rails. Great for older readers.</small></span><button class="switch" role="switch" aria-checked="false" id="easySw" aria-label="Easy reading"></button></div>
+      <div class="toggle-row"><span><b>Reduce motion</b><small>Stops animations and auto-scrolling.</small></span><button class="switch" role="switch" aria-checked="false" id="motionSw" aria-label="Reduce motion"></button></div>
+      <div class="toggle-row"><span><b>Read page aloud</b><small>Uses your device's voice.</small></span><button class="btn btn-ghost btn-sm" id="readAloud">Play</button></div>
+    </div>
+    <button class="btn btn-ghost" id="resetPrefs" style="width:100%;justify-content:center">Reset to default</button>
+  </div>
+</aside>
+
+<aside class="drawer" id="savedDrawer" aria-label="Saved articles" aria-hidden="true">
+  <div class="drawer-head"><h2>Your favourites</h2><button class="icon-btn" data-close aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button></div>
+  <div class="drawer-body"><div class="saved-list" id="savedList"></div></div>
+</aside>
+
+<aside class="drawer left" id="navDrawer" aria-label="Menu" aria-hidden="true">
+  <div class="drawer-head"><span class="logo"><img class="logo-img" src="https://images.medindia.net/logos/logo.png" alt="Medindia" width="56" height="46"><span class="logo-text"><span class="logo-word">MED<span>INDIA</span></span></span></span><button class="icon-btn" data-close aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button></div>
+  <div class="drawer-body m-nav">
+    <details><summary>Explore <svg class="ico"><use href="#i-down"/></svg></summary><div><a href="#explore">Health A–Z</a><a href="#">Drugs</a><a href="#tools">Calculators</a><a href="#consult">Online Consult</a><a href="#stories">Web Stories</a></div></details>
+    <details><summary>Healthy Living <svg class="ico"><use href="#i-down"/></svg></summary><div><a href="#">Diet &amp; Nutrition</a><a href="#">Fitness</a><a href="#">Mental Health</a><a href="#">Pregnancy &amp; Baby</a><a href="#">Senior Health</a></div></details>
+    <a href="#news">News</a><a href="#explore">Health A-Z</a><a href="#tools">Calculators</a><a href="#news">Articles</a><a href="#">Drugs</a><a href="#directories">Directories</a><a href="#more">Education</a>
+    <details><summary>More <svg class="ico"><use href="#i-down"/></svg></summary><div><a href="#">About Us</a><a href="#">Editorial Team</a><a href="#">Exclusive Interviews</a><a href="#">In the News</a><a href="#newsletter">Newsletters</a><a href="#">Partners &amp; Affiliates</a><a href="#">Advertise With Us</a><a href="#">Contact Us</a><a href="#">Press</a><a href="#">Sitemap</a><a href="#">Feedback</a></div></details>
+    <div style="display:flex;gap:.5rem;margin-top:1.4rem"><a href="#" class="btn btn-ghost" style="flex:1;justify-content:center">Login</a><a href="#" class="btn btn-primary" style="flex:1;justify-content:center">Register</a></div>
+  </div>
+</aside>
+
+<!-- ============ RUNNING HEART (catch me!) ============ -->
+<button class="runner" id="runner" aria-label="Catch the running heart for a health tip">
+  <span class="bubble">Catch me! 💓</span>
+  <svg viewBox="0 0 88 96" aria-hidden="true">
+    <g class="legL"><path d="M38 72 L32 90 L24 92" stroke="#13232b" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g class="legR"><path d="M50 72 L56 90 L64 92" stroke="#13232b" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g class="bob">
+      <g class="armL"><path d="M22 44 L8 52" stroke="#13232b" stroke-width="4.5" stroke-linecap="round"/></g>
+      <g class="armR"><path d="M66 44 L80 34" stroke="#13232b" stroke-width="4.5" stroke-linecap="round"/></g>
+      <g class="beat">
+        <path d="M44 78 C22 62 10 50 10 34 C10 22 19 14 29 14 C36 14 41 18 44 24 C47 18 52 14 59 14 C69 14 78 22 78 34 C78 50 66 62 44 78 Z" fill="#d7263d"/>
+        <path d="M22 28 C24 22 29 20 33 21" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>
+      </g>
+      <circle cx="35" cy="38" r="4" fill="#fff"/><circle cx="53" cy="38" r="4" fill="#fff"/>
+      <circle cx="36" cy="39" r="2" fill="#13232b"/><circle cx="54" cy="39" r="2" fill="#13232b"/>
+      <path d="M38 48 C41 52 47 52 50 48" stroke="#13232b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M14 18 C24 6 64 6 74 18" stroke="#2c5aa0" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </g>
+  </svg>
+</button>
+
+<!-- ============ CAUGHT MODAL ============ -->
+<div class="modal" id="tipModal" role="dialog" aria-modal="true" aria-labelledby="tipTitle" aria-hidden="true">
+  <div class="drawer-backdrop" data-close></div>
+  <div class="modal-card">
+    <button class="icon-btn modal-close" data-close aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button>
+    <div class="modal-top">
+      <div class="confetti" id="confetti"></div>
+      <span class="caught" id="caughtTime">You caught it!</span>
+      <h2 id="tipTitle">Here's your health tip</h2>
+      <div class="tipbox"><svg class="ico"><use href="#i-bulb"/></svg><p id="tipText"></p></div>
+    </div>
+    <div class="modal-body">
+      <h3>Get one tip like this every week</h3>
+      <p>Join the Medindia newsletter and get the app for trackers, reminders and doctor consults.</p>
+      <form class="sub-form" id="subForm">
+        <label for="subEmail" class="sr-only">Email</label>
+        <input id="subEmail" type="email" placeholder="you@example.com" required>
+        <div class="checks">
+          <label><input type="checkbox" checked> Weekly health tips</label>
+          <label><input type="checkbox"> Medical news</label>
+          <label><input type="checkbox"> Diabetes</label>
+          <label><input type="checkbox"> Heart</label>
+        </div>
+        <button class="btn btn-primary" style="justify-content:center">Subscribe — it's free</button>
+      </form>
+      <div class="app-badges" style="justify-content:center;margin-top:1rem">
+        <a href="#" class="btn btn-ghost btn-sm"><svg class="ico"><use href="#i-phone"/></svg> Get the Android app</a>
+        <a href="#" class="btn btn-ghost btn-sm"><svg class="ico"><use href="#i-phone"/></svg> Get the iOS app</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ REEL VIDEO PLAYER ============ -->
+<div class="modal video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Health short video" aria-hidden="true">
+  <div class="drawer-backdrop" data-vclose></div>
+  <div class="modal-card">
+    <button class="icon-btn modal-close" data-vclose aria-label="Close video"><svg class="ico"><use href="#i-x"/></svg></button>
+    <div class="vwrap" id="vwrap"></div>
+    <div class="vcap"><span id="vcap" style="flex:1"></span><button class="fav" id="vShare" aria-label="Share video" style="background:#fff;color:#111"><svg class="ico"><use href="#i-share"/></svg></button></div>
+  </div>
+</div>
+
+<!-- ============ WEB STORY VIEWER ============ -->
+<div class="story-viewer" id="storyViewer" role="dialog" aria-modal="true" aria-label="Web story" aria-hidden="true">
+  <div class="sv-backdrop" data-svclose></div>
+  <div class="sv-card" id="svCard">
+    <div class="sv-bars" id="svBars"></div>
+    <div class="sv-top"><img src="https://images.medindia.net/logos/logo.png" alt="" class="sv-logo"><b>Medindia Stories</b><button class="icon-btn" data-svclose aria-label="Close story"><svg class="ico"><use href="#i-x"/></svg></button></div>
+    <img class="sv-img" id="svImg" alt="">
+    <div class="sv-cap"><span class="tag" id="svTag"></span><h3 id="svTitle"></h3><a href="#" class="btn btn-sm" style="background:#fff;color:#111">Read full story <svg class="ico"><use href="#i-arrow"/></svg></a></div>
+    <button class="sv-nav prev" id="svPrev" aria-label="Previous story"></button>
+    <button class="sv-nav next" id="svNext" aria-label="Next story"></button>
+  </div>
+</div>
+
+<!-- ============ TOUR ============ -->
+<div class="tour-mask" id="tourMask" role="dialog" aria-modal="true" aria-label="Site tour">
+  <div class="tour-hole" id="tourHole"></div>
+  <div class="tour-pop" id="tourPop">
+    <span class="step" id="tourStep"></span>
+    <h3 id="tourTitle"></h3>
+    <p id="tourText"></p>
+    <div class="row">
+      <div class="tour-dots" id="tourDots"></div>
+      <div style="display:flex;gap:.4rem"><button class="btn btn-ghost btn-sm" id="tourSkip">Skip</button><button class="btn btn-ghost btn-sm" id="tourPrev">Back</button><button class="btn btn-primary btn-sm" id="tourNext">Next</button></div>
+    </div>
+  </div>
+</div>
+<div class="tour-invite" id="tourInvite" role="status">
+  <p><b>Welcome to the new Medindia.</b> Take a 30-second tour?</p>
+  <button class="btn btn-sm" style="background:var(--sun);color:#111" id="tourStart">Show me</button>
+  <button class="btn btn-ghost btn-sm" id="tourLater">Later</button>
+</div>
+
+<!-- ============ MOBILE BOTTOM BAR ============ -->
+<nav class="bottom-bar" aria-label="Quick">
+  <a href="#" class="on"><svg class="ico"><use href="#i-home"/></svg>Home</a>
+  <button data-open="search"><svg class="ico"><use href="#i-search"/></svg>Search</button>
+  <button class="center" id="bbChat"><span class="c"><svg class="ico"><use href="#i-sparkle"/></svg></span><em>Ask Medi</em></button>
+  <a href="#tools"><svg class="ico"><use href="#i-calc"/></svg>Tools</a>
+  <button id="bbSaved"><svg class="ico"><use href="#i-heart"/></svg>Saved</button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ============ GAME: HEALTHY OR NOT? ============ -->
+<div class="modal" id="gameModal" role="dialog" aria-modal="true" aria-labelledby="gameTitle" aria-hidden="true">
+  <div class="drawer-backdrop" data-gclose></div>
+  <div class="modal-card game-card">
+    <button class="icon-btn modal-close" data-gclose aria-label="Close game"><svg class="ico"><use href="#i-x"/></svg></button>
+    <div class="game-top"><span class="tag sun">Game</span><h2 id="gameTitle">Healthy or not?</h2><div class="game-meta"><span id="gameRound">1 / 8</span><span id="gameScore">Score 0</span></div><div class="quiz-progress"><i id="gameBar"></i></div></div>
+    <div class="game-body" id="gameBody" aria-live="polite"></div>
+  </div>
+</div>
+
+<!-- ============ PAGE-LOAD INTRO (≈3 s, once per visit, skippable) ============ -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-inner">
+    <img src="https://images.medindia.net/logos/logo.png" alt="" class="intro-logo">
+    <svg class="intro-ecg" viewBox="0 0 300 60" fill="none"><path d="M0 32H90L104 32 114 10 128 52 140 20 150 32H300"/></svg>
+    <b class="intro-word">MED<span>INDIA</span></b>
+    <small>Empowering Better Health</small>
+  </div>
+  <button class="intro-sound" id="introSound" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9Z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg> Tap for sound</button>
+  <button class="intro-skip" id="introSkip">Skip</button>
+</div>
+
+<script src="app.js?v=40"></script>
+<script src="app-extra.js?v=40"></script>
+</body>
+</html>
