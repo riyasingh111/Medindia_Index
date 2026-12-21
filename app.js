@@ -1556,9 +1556,24 @@
 
   /* ---------- the game window ---------- */
   const arcM = $('#arc'), arcBody = $('#arcBody');
-  let again = null, breathT = 0;
-  const openArc = (title, html, replay) => { again = replay; clearInterval(breathT); $('#arcT').textContent = title; arcBody.innerHTML = html; arcM.hidden = false; setTimeout(() => $('[data-aclose].icon-btn', arcM).focus({ preventScroll: true }), 50); };
-  const closeArc = () => { arcM.hidden = true; arcBody.innerHTML = ''; clearInterval(breathT); };
+  let again = null, breathT = 0, brA = null;
+  // calm music for the breathing break, made in the browser (no audio file to download)
+  const brStop = () => { if (!brA) return; const a = brA; brA = null; try { a.g.gain.setTargetAtTime(0, a.c.currentTime, .25); setTimeout(() => a.c.close(), 1200); } catch (e) {} };
+  const brSound = () => {
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+    const c = new AC(), g = c.createGain(), f = c.createBiquadFilter();
+    f.type = 'lowpass'; f.frequency.value = 650; g.gain.value = 0; f.connect(g); g.connect(c.destination);
+    // a soft C major chord, slightly detuned so it breathes
+    [[130.81, 0, .5, 'triangle'], [196, 4, .32, 'sine'], [261.63, -5, .22, 'sine'], [329.63, 6, .1, 'sine']].forEach(([hz, dt, v, t]) => {
+      const o = c.createOscillator(), og = c.createGain(); o.type = t; o.frequency.value = hz; o.detune.value = dt; og.gain.value = v; o.connect(og); og.connect(f); o.start();
+    });
+    g.gain.setTargetAtTime(.08, c.currentTime, 1);
+    const bell = hz => { const o = c.createOscillator(), b = c.createGain(), t = c.currentTime; o.type = 'sine'; o.frequency.value = hz; b.gain.setValueAtTime(0, t); b.gain.linearRampToValueAtTime(.045, t + .02); b.gain.exponentialRampToValueAtTime(.0001, t + 2.4); o.connect(b); b.connect(c.destination); o.start(); o.stop(t + 2.5); };
+    const LV = { in: [.12, 1500, 659.25], hold: [.1, 1100, 783.99], out: [.055, 520, 523.25], rest: [.06, 620, 783.99] };
+    return { c, g, phase(k) { const [v, fr, hz] = LV[k], t = c.currentTime; g.gain.setTargetAtTime(v, t, 1.1); f.frequency.setTargetAtTime(fr, t, 1.1); bell(hz); } };
+  };
+  const openArc = (title, html, replay) => { again = replay; clearInterval(breathT); brStop(); $('#arcT').textContent = title; arcBody.innerHTML = html; arcM.hidden = false; setTimeout(() => $('[data-aclose].icon-btn', arcM).focus({ preventScroll: true }), 50); };
+  const closeArc = () => { arcM.hidden = true; arcBody.innerHTML = ''; clearInterval(breathT); brStop(); };
   arcM.addEventListener('click', e => { if (e.target.closest('[data-aclose]')) closeArc(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !arcM.hidden) closeArc(); });
   const bumpPlays = () => store.set('mi-plays', store.get('mi-plays', 0) + 1);
@@ -1642,18 +1657,30 @@
 
   /* Breathing break: four rounds of box breathing */
   const playBreathe = () => {
-    openArc('Breathing break', `<p class="arc-sub">Four rounds of box breathing. Follow the circle.</p><div class="br"><div class="br-c" id="brC"><b id="brT">Ready</b></div></div><p class="arc-sub" id="brN">Round 1 of 4</p><button class="btn" id="brGo">Start</button>`, playBreathe);
-    $('#brGo').onclick = () => {
-      $('#brGo').hidden = true; let step = 0;
-      const PH = [['Breathe in', 'in'], ['Hold', 'hold'], ['Breathe out', 'out'], ['Hold', 'rest']];
-      const tick = () => {
-        if (step === 16) { clearInterval(breathT); $('#brT').textContent = 'Well done'; $('#brC').className = 'br-c'; return winArc('You took a minute for yourself', 'I took a one-minute breathing break with Medindia. Try it.'); }
-        const [t, c] = PH[step % 4]; $('#brT').textContent = t; $('#brC').className = 'br-c ' + c; $('#brN').textContent = `Round ${Math.floor(step / 4) + 1} of 4`; step++;
-      };
+    let snd = store.get('mi-sound', true), running = false, step = 0;
+    const sndLbl = () => `${ico('i-sound')}<span>Music ${snd ? 'on' : 'off'}</span>`;
+    openArc('Breathing break', `<div class="br-box"><p class="arc-sub">Four rounds of box breathing. Tap the circle to begin, then follow it.</p>
+      <div class="br"><svg class="br-fig" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><circle cx="100" cy="38" r="17"/><path d="M76 64c8-6 40-6 48 0 10 8 14 30 16 52 2 16 10 24 22 30l-10 8c-16-4-30-14-34-30l-2 30H84l-2-30c-4 16-18 26-34 30l-10-8c12-6 20-14 22-30 2-22 6-44 16-52z"/><path d="M22 172c8-18 44-26 78-26s70 8 78 26c-6 10-40 14-78 14s-72-4-78-14z"/></svg>
+      <button type="button" class="br-c" id="brC"><b id="brT">Tap to start</b></button></div>
+      <p class="arc-sub" id="brN" aria-live="polite">Round 1 of 4</p>
+      <div class="br-act"><button class="btn" id="brGo">Start</button><button type="button" class="br-snd" id="brSnd" aria-pressed="${snd}">${sndLbl()}</button></div></div>`, playBreathe);
+    const PH = [['Breathe in', 'in'], ['Hold', 'hold'], ['Breathe out', 'out'], ['Hold', 'rest']];
+    const tick = () => {
+      if (step === 16) { clearInterval(breathT); running = false; brStop(); $('#brT').textContent = 'Well done'; $('#brC').className = 'br-c'; return winArc('You took a minute for yourself', 'I took a one-minute breathing break with Medindia. Try it.'); }
+      const [t, c] = PH[step % 4]; $('#brT').textContent = t; $('#brC').className = 'br-c ' + c; $('#brN').textContent = `Round ${Math.floor(step / 4) + 1} of 4`;
+      brA?.phase(c); step++;
+    };
+    const go = () => {
+      if (running) return; running = true; $('#brGo').hidden = true;
+      if (snd && !brA) brA = brSound();
       tick(); breathT = setInterval(tick, 4000);
     };
+    $('#brGo').onclick = go; $('#brC').onclick = go;
+    $('#brSnd').onclick = () => {
+      snd = !snd; store.set('mi-sound', snd); const b = $('#brSnd'); b.setAttribute('aria-pressed', snd); b.innerHTML = sndLbl();
+      if (!snd) brStop(); else if (running && !brA) brA = brSound();
+    };
   };
-
   /* ---------- Daily treasure hunt: five gems hidden in the background, new spots every day ---------- */
   let seed = [...today].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7);
   const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
@@ -1941,6 +1968,24 @@
   });
 
   // phones & tablets: a section chip opens everything inside it, right under the strip
+  // the strip scrolls sideways: show where you are, and an arrow to the rest
+  const mnav = $('.mnav');
+  if (mnav) {
+    const more = document.createElement('button'); more.type = 'button'; more.className = 'mnav-more'; more.setAttribute('aria-label', 'More sections'); more.innerHTML = ico('i-right'); mnav.append(more);
+    more.addEventListener('click', () => mnav.scrollBy({ left: mnav.clientWidth * .7, behavior: reduced() ? 'auto' : 'smooth' }));
+    const upd = () => {
+      const max = mnav.scrollWidth - mnav.clientWidth;
+      mnav.style.setProperty('--w', Math.min(1, mnav.clientWidth / mnav.scrollWidth).toFixed(3));
+      mnav.style.setProperty('--p', max > 0 ? (mnav.scrollLeft / max).toFixed(3) : 0);
+      mnav.classList.toggle('fits', max <= 1); mnav.classList.toggle('end', mnav.scrollLeft >= max - 4);
+    };
+    mnav.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+    // first visit only: slide the strip a little and back, so it is clear there is more
+    if (!store.get('mi-nudge', false) && !reduced()) onLoad(() => setTimeout(() => {
+      if (!mnav.offsetParent || mnav.scrollLeft > 0 || mnav.classList.contains('fits')) return;
+      store.set('mi-nudge', true); mnav.scrollBy({ left: 90, behavior: 'smooth' }); setTimeout(() => mnav.scrollTo({ left: 0, behavior: 'smooth' }), 800);
+    }, 1800));
+  }
   const mnavP = $('#mnavPanel');
   const mnavLinks = $$('.mnav a[data-mega]');
   const closeMnav = () => { mnavP.hidden = true; mnavLinks.forEach(x => { x.classList.remove('open'); x.setAttribute('aria-expanded', 'false'); }); };
