@@ -915,7 +915,7 @@
       ['Mace and Nutmeg: Are They Safe to Use Every Day?', 'mace-to-nutmeg.jpg', 'A pinch in cooking is safe. Large amounts can cause dizziness and nausea, so keep it to a culinary sprinkle.'],
       ['Should Bamboo Be a Part of Your Wellness Diet?', 'bamboo-be-a-part-of-your-wellness-diet.jpg', 'Bamboo shoots are low in calories and high in fibre, but must be boiled well before eating to remove natural toxins.']
     ];
-    $('#tipRail').innerHTML = TIPCARDS.map(([t, f, back], i) => `<div class="tipc" tabindex="0" role="button" aria-label="Health tip: ${esc(t)}. Press to flip."><div class="tipc-in">
+    $('#tipRail').innerHTML = TIPCARDS.map(([t, f, back], i) => `<div class="tipc" tabindex="0" role="button" aria-label="0${i + 1} ${esc(t)}. Tap to flip."><div class="tipc-in">
       <div class="tipc-f">${img(TP + f)}<span><em>0${i + 1}</em><b>${esc(t)}</b><small>${ico('i-activity')}Tap to flip</small></span></div>
       <div class="tipc-b"><p>${esc(back)}</p><a href="${M}health-tips/index.htm">More tips</a></div></div></div>`).join('');
     $$('.tipc').forEach(c => {
@@ -1696,7 +1696,7 @@
     ['heart', 'Catch the Heart', 'It runs. You catch.', 'i-heart', '#c8102e']
   ];
   const pick = ARC[1 + new Date().getDate() % (ARC.length - 1)][0];
-  const arcTiles = ARC.map(([k, t, s, i, c]) => `<button class="atile" data-play="${k}" style="--c:${c}"><span class="ai">${ico(i)}</span><span class="at"><b>${t}</b><small>${s}</small></span>${k === pick ? '<em>Today</em>' : ''}</button>`).join('');
+  const arcTiles = ARC.map(([k, t, s, i, c]) => `<button class="atile" data-play="${k}" style="--c:${c}"><span class="arc-ico">${ico(i)}</span><span class="at"><b>${t}</b><small>${s}</small></span>${k === pick ? '<em>Today</em>' : ''}</button>`).join('');
   $('#arcRail').innerHTML = `<div class="mq" style="--dur:60s">${arcTiles}<span class="dup" inert aria-hidden="true" style="display:contents">${arcTiles}</span></div>`;
   holdable($('#arcRail'));
   document.addEventListener('click', e => {
@@ -1717,7 +1717,7 @@
       $('#psMore').onclick = () => { psQuick(); $('.fm-b', sheet).focus(); }; $('#psMore').focus();
     });
   };
-  $('#psGrid').innerHTML = ARC.map(([k, t, , i, c]) => `<button class="ps-g" data-play="${k}" style="--c:${c}"><span class="ai">${ico(i)}</span><b>${t}</b></button>`).join('');
+  $('#psGrid').innerHTML = ARC.map(([k, t, , i, c]) => `<button class="ps-g" data-play="${k}" style="--c:${c}"><span class="arc-ico">${ico(i)}</span><b>${t}</b></button>`).join('');
   // only these lock the page themselves; the game pop-ups do not, so the sheet must unlock when it hands over to one
   const anyDialog = () => $$('#viewer,#gs').some(d => !d.hidden);
   const openSheet = () => {

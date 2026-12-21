@@ -1254,8 +1254,8 @@ html[data-theme="dark"] .mnav a.on{background:var(--brand);color:#0b1322}
 .arc-rail .mq{gap:10px;padding:4px 10px 4px 0}
 .atile{position:relative;flex:none;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;text-align:left;transition:background .2s,transform .2s}
 .atile:hover{background:rgba(255,255,255,.16);transform:translateY(-2px)}
-.atile .ai{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--c);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
-.atile .ai .ico{width:22px;height:22px}
+.atile .arc-ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--c);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.atile .arc-ico .ico{width:22px;height:22px}
 .atile b{display:block;font-size:.94rem;white-space:nowrap}
 .atile small{display:block;font-size:.85rem;color:#cdd8ea;white-space:nowrap}
 .atile em{position:absolute;top:-7px;right:8px;font-style:normal;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:#ffd23f;color:#14305e}
@@ -1584,8 +1584,8 @@ main>section+section:not(#arcade)::before{background-image:url("data:image/svg+x
 .ps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
 .ps-g{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px 10px;border-radius:14px;background:var(--surface);border:1px solid var(--line);color:var(--ink);font-size:.85rem;line-height:1.2;text-align:center;transition:transform .15s,border-color .15s}
 .ps-g:hover,.ps-g:focus-visible{border-color:var(--c);transform:translateY(-2px)}
-.ps-g .ai{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--c);color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
-.ps-g .ai .ico{width:20px;height:20px}
+.ps-g .arc-ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--c);color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.ps-g .arc-ico .ico{width:20px;height:20px}
 @media (max-width:600px){
   .play-sheet{align-items:flex-end}
   .ps-card{width:100%;max-height:86vh;border-radius:22px 22px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom));transform:translateY(100%)}
@@ -1673,5 +1673,6 @@ html[data-theme="dark"] .games-btn{color:#c2cce0}html[data-theme="dark"] .games-
 
 /* touch screens: header buttons a comfortable 44px */
 @media (max-width:960px){.hd .icon-btn,.hd .menu-btn{width:44px;height:44px}}
+.pg .ph-note{opacity:1;transform:none;clip-path:none;transition:none}
 /* shown once this full file applies (index.html hides them until then, so nothing flashes unstyled) */
 main>section:not(#hero),.pre-ft,.disclaimer,.ft{visibility:visible}
