@@ -590,7 +590,7 @@ body{background:var(--bg)}
 .bgfx .b1{left:-22vmax;top:-24vmax;background:radial-gradient(closest-side,var(--b1),transparent);animation:drift1 46s ease-in-out infinite,hue1 60s linear infinite}
 .bgfx .b2{right:-26vmax;top:14vh;background:radial-gradient(closest-side,var(--b2),transparent);animation:drift2 52s ease-in-out infinite,hue2 72s linear infinite}
 .bgfx .b3{left:16vw;bottom:-34vmax;background:radial-gradient(closest-side,var(--b3),transparent);animation:drift1 58s ease-in-out infinite reverse,hue3 66s linear infinite}
-.bg-sig{position:absolute;left:50%;top:50%;width:min(80vmin,720px);aspect-ratio:1;translate:-50% -50%;background:var(--mark) center/contain no-repeat;opacity:.035}
+.bg-sig{position:absolute;inset:0;background:var(--mark) center/min(80vmin,720px) min(80vmin,720px) no-repeat;opacity:.035}
 @keyframes drift1{50%{transform:translate(14vw,10vh) scale(1.12)}}
 @keyframes drift2{50%{transform:translate(-12vw,-14vh) scale(.9)}}
 @keyframes hue1{0%,100%{filter:none}33%{filter:hue-rotate(50deg)}66%{filter:hue-rotate(-40deg)}}
